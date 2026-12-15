@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant CampusDesk</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1rem; color: #172033; background: #f5f7fb; }
+    main { background: white; padding: 2rem; border-radius: 14px; box-shadow: 0 8px 30px #17203312; }
+    label { display: block; font-weight: 650; margin: 1rem 0 .4rem; }
+    textarea, select, button { font: inherit; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 110px; padding: .8rem; }
+    button { margin-top: 1rem; padding: .65rem 1rem; cursor: pointer; }
+    button:disabled { cursor: wait; }
+    #answer { white-space: pre-wrap; }
+    .notice { color: #4a5872; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Assistant CampusDesk</h1>
+    <p class="notice">Posez une question sur les liens de réinitialisation. L’assistant utilise les passages AUTH-01 et AUTH-02.</p>
+    <form id="question-form">
+      <label for="question">Votre question</label>
+      <textarea id="question" maxlength="2000" placeholder="Ex. Mon lien de réinitialisation ne fonctionne plus, que faire ?" required></textarea>
+      <label for="prompt-version">Prompt à essayer</label>
+      <select id="prompt-version"><option value="A">A — base</option><option value="B" selected>B — sources et limites</option></select>
+      <button id="submit" type="submit">Poser la question</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section aria-labelledby="answer-title"><h2 id="answer-title">Réponse</h2><p id="answer"></p><p id="sources" class="notice"></p></section>
+    <p class="notice">Réponse générée par IA, vérifiez les sources.</p>
+  </main>
+  <script>
+    const form = document.querySelector("#question-form");
+    const button = document.querySelector("#submit");
+    const status = document.querySelector("#status");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = "Réponse en cours…";
+      document.querySelector("#answer").textContent = "";
+      document.querySelector("#sources").textContent = "";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 31000);
+      try {
+        const response = await fetch("/api/question", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: document.querySelector("#question").value, promptVersion: document.querySelector("#prompt-version").value }),
+          signal: controller.signal
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "La demande a échoué.");
+        document.querySelector("#answer").textContent = result.answer;
+        document.querySelector("#sources").textContent = `Passages transmis : ${result.sources.map((source) => source.id).join(", ")}`;
+        status.textContent = "Réponse reçue.";
+      } catch (error) {
+        status.textContent = error.name === "AbortError" ? "Le délai est dépassé. Vous pouvez réessayer." : `${error.message} Vous pouvez réessayer.`;
+      } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
