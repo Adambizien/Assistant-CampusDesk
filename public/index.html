@@ -19,7 +19,7 @@
 <body>
   <main>
     <h1>Assistant CampusDesk</h1>
-    <p class="notice">Posez une question sur les liens de réinitialisation. L’assistant utilise les passages AUTH-01 et AUTH-02.</p>
+    <p class="notice">Posez une question sur CampusDesk. L’assistant cherche dans les huit passages de la documentation et transmet les trois plus proches au modèle.</p>
     <form id="question-form">
       <label for="question">Votre question</label>
       <textarea id="question" maxlength="2000" placeholder="Ex. Mon lien de réinitialisation ne fonctionne plus, que faire ?" required></textarea>
@@ -28,7 +28,7 @@
       <button id="submit" type="submit">Poser la question</button>
     </form>
     <p id="status" role="status" aria-live="polite"></p>
-    <section aria-labelledby="answer-title"><h2 id="answer-title">Réponse</h2><p id="answer"></p><p id="sources" class="notice"></p></section>
+    <section aria-labelledby="answer-title"><h2 id="answer-title">Réponse</h2><p id="answer"></p><p id="sources" class="notice"></p><p id="citation-check" class="notice"></p></section>
     <p class="notice">Réponse générée par IA, vérifiez les sources.</p>
   </main>
   <script>
@@ -41,6 +41,7 @@
       status.textContent = "Réponse en cours…";
       document.querySelector("#answer").textContent = "";
       document.querySelector("#sources").textContent = "";
+      document.querySelector("#citation-check").textContent = "";
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 31000);
       try {
@@ -53,7 +54,13 @@
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "La demande a échoué.");
         document.querySelector("#answer").textContent = result.answer;
-        document.querySelector("#sources").textContent = `Passages transmis : ${result.sources.map((source) => source.id).join(", ")}`;
+        document.querySelector("#sources").textContent = `Passages retrouvés : ${result.sources.map((source) => `${source.id} — ${source.titre} (score cosinus ${source.score.toFixed(3)})`).join("; ")}`;
+        const citationCheck = result.sourceValidation;
+        document.querySelector("#citation-check").textContent = citationCheck.unknownCitations.length
+          ? `Attention : identifiants cités mais non transmis : ${citationCheck.unknownCitations.join(", ")}.`
+          : citationCheck.citedIds.length
+            ? `Identifiants cités tous présents parmi les passages transmis : ${citationCheck.citedIds.join(", ")}. Une citation ou un score ne garantit pas une réponse correcte.`
+            : "Aucun identifiant de source repéré dans la réponse. Vérifiez les passages ci-dessus.";
         status.textContent = "Réponse reçue.";
       } catch (error) {
         status.textContent = error.name === "AbortError" ? "Le délai est dépassé. Vous pouvez réessayer." : `${error.message} Vous pouvez réessayer.`;

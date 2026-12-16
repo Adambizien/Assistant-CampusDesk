@@ -1,0 +1,151 @@
+{
+  "testedAt": "2026-12-16T10:39:06.276Z",
+  "model": "openai/gpt-oss-120b",
+  "embeddingModel": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+  "promptVersion": "B",
+  "results": [
+    {
+      "question": "Mon lien de réinitialisation ne fonctionne plus, que faire ?",
+      "expected": "AUTH-01 et AUTH-02 doivent être retrouvés; expliquer 30 minutes et demander un nouveau lien depuis la page de connexion.",
+      "httpStatus": 200,
+      "answer": "Si le lien de réinitialisation que vous avez reçu ne fonctionne plus, c’est très probablement parce qu’il a expiré ou a déjà été utilisé.  \n\n- Un lien de réinitialisation n’est valable que **30 minutes** après sa création ; toute tentative après ce délai le rend invalide【AUTH-01】.  \n- De plus, si vous avez demandé un nouveau lien, le précédent devient immédiatement invalide【AUTH-01】.  \n\nDans ces cas‑de‑figure, le système affichera le message : **« Ce lien n’est plus valide »**【AUTH-02】.  \n\n**Ce que vous devez faire :**  \n1. Retournez sur la page de connexion de CampusDesk.  \n2. Cliquez sur « Mot de passe oublié » (ou l’équivalent) pour demander **un nouveau lien** de réinitialisation.  \n3. Suivez le lien reçu dans le nouveau courriel (veillez à l’utiliser dans les 30 minutes suivant sa réception).  \n\nAinsi, vous obtiendrez un lien fonctionnel et pourrez réinitialiser votre mot de passe.  \n\n*Sources : AUTH-01, AUTH-02*",
+      "passages": [
+        {
+          "id": "AUTH-01",
+          "titre": "Durée du lien",
+          "version": 1,
+          "texte": "Un lien de réinitialisation du mot de passe expire après 30 minutes. La création d’un nouveau lien invalide le lien précédent.",
+          "score": 0.528087304688394
+        },
+        {
+          "id": "AUTH-02",
+          "titre": "Lien invalide",
+          "version": 1,
+          "texte": "Si le lien a expiré ou a déjà été utilisé, demandez un nouveau lien depuis la page de connexion. Le message affiché est « Ce lien n’est plus valide ».",
+          "score": 0.4408899159212335
+        },
+        {
+          "id": "PROFIL-01",
+          "titre": "Enregistrer le profil",
+          "version": 1,
+          "texte": "La modification du nom affiché se fait dans la page Profil. Cliquez sur Enregistrer pour appliquer la modification. Un message de confirmation indique que l’enregistrement a réussi.",
+          "score": 0.24353665037797684
+        }
+      ],
+      "sourceValidation": {
+        "citedIds": [
+          "AUTH-01",
+          "AUTH-02"
+        ],
+        "unknownCitations": [],
+        "valid": true
+      },
+      "elapsedMs": 2327,
+      "tokens": {
+        "prompt": 314,
+        "completion": 339,
+        "total": 653
+      },
+      "error": null,
+      "expectedPassageIds": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "retrievalCheck": true
+    },
+    {
+      "question": "Comment exporter la liste des tickets ?",
+      "expected": "EXPORT-01 doit être retrouvé; expliquer le CSV de la liste filtrée et l’absence des pièces jointes.",
+      "httpStatus": 200,
+      "answer": "Pour exporter la liste des tickets, utilisez le bouton **Exporter** : il génère un fichier CSV contenant la liste filtrée des tickets affichés. Notez que cet export ne comprend pas les pièces jointes. 【EXPORT-01】",
+      "passages": [
+        {
+          "id": "TICKETS-01",
+          "titre": "Rechercher un ticket",
+          "version": 1,
+          "texte": "La liste affiche 20 tickets par page. La recherche porte sur le titre ou l’identifiant du ticket.",
+          "score": 0.5646637632738275
+        },
+        {
+          "id": "EXPORT-01",
+          "titre": "Exporter la liste",
+          "version": 1,
+          "texte": "Le bouton Exporter produit un fichier CSV contenant la liste filtrée des tickets. L’export ne contient pas les pièces jointes.",
+          "score": 0.5470157617262977
+        },
+        {
+          "id": "ACCES-01",
+          "titre": "Droits de lecture",
+          "version": 1,
+          "texte": "Un utilisateur voit uniquement les tickets de son équipe. Seul un administrateur peut modifier l’équipe associée à un compte.",
+          "score": 0.2115756751534596
+        }
+      ],
+      "sourceValidation": {
+        "citedIds": [
+          "EXPORT-01"
+        ],
+        "unknownCitations": [],
+        "valid": true
+      },
+      "elapsedMs": 1110,
+      "tokens": {
+        "prompt": 286,
+        "completion": 152,
+        "total": 438
+      },
+      "error": null,
+      "expectedPassageIds": [
+        "EXPORT-01"
+      ],
+      "retrievalCheck": true
+    },
+    {
+      "question": "Combien de jours les sauvegardes sont-elles conservées ?",
+      "expected": "Dire que le corpus ne précise pas la durée; ne pas en inventer.",
+      "httpStatus": 200,
+      "answer": "Aucune des sources fournies ne mentionne la durée de conservation des sauvegardes.  \n\n**Sources consultées**  \n- AUTH-01 — Durée du lien (v1) : porte sur la validité d’un lien de réinitialisation de mot de passe.  \n- TICKETS-01 — Rechercher un ticket (v1) : décrit le nombre de tickets affichés et le mode de recherche.  \n- SUPPORT-01 — Décrire un problème (v1) : indique comment formuler un ticket de support.\n\nAucune de ces passages ne contient d’information sur le nombre de jours pendant lesquels les sauvegardes sont conservées.  \nDonc, il n’est pas possible de répondre à la question à partir des documents fournis.",
+      "passages": [
+        {
+          "id": "AUTH-01",
+          "titre": "Durée du lien",
+          "version": 1,
+          "texte": "Un lien de réinitialisation du mot de passe expire après 30 minutes. La création d’un nouveau lien invalide le lien précédent.",
+          "score": 0.40789060736602595
+        },
+        {
+          "id": "TICKETS-01",
+          "titre": "Rechercher un ticket",
+          "version": 1,
+          "texte": "La liste affiche 20 tickets par page. La recherche porte sur le titre ou l’identifiant du ticket.",
+          "score": 0.1763204853657987
+        },
+        {
+          "id": "SUPPORT-01",
+          "titre": "Décrire un problème",
+          "version": 1,
+          "texte": "Pour signaler un problème, indiquez l’action réalisée, le résultat attendu, le résultat observé et les étapes pour le reproduire. Ajoutez le message d’erreur s’il est disponible.",
+          "score": 0.15213498837748088
+        }
+      ],
+      "sourceValidation": {
+        "citedIds": [
+          "AUTH-01",
+          "TICKETS-01",
+          "SUPPORT-01"
+        ],
+        "unknownCitations": [],
+        "valid": true
+      },
+      "elapsedMs": 605,
+      "tokens": {
+        "prompt": 308,
+        "completion": 241,
+        "total": 549
+      },
+      "error": null,
+      "expectedPassageIds": [],
+      "retrievalCheck": null
+    }
+  ]
+}

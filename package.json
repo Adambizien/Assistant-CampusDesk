@@ -6,11 +6,15 @@
   "scripts": {
     "start": "node server.mjs",
     "check-api": "node controle-api.mjs",
+    "index": "node indexer.mjs",
+    "test": "node --test validation.test.mjs retrieval.test.mjs",
+    "test:rag": "node essais-rag-jour-3.mjs",
     "test:validation": "node --test validation.test.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
-    "groq-sdk": "^0.33.0"
+    "groq-sdk": "^0.33.0",
+    "@huggingface/transformers": "^3.7.2"
   }
 }
