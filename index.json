@@ -1,7 +1,7 @@
 {
   "embeddingModel": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
   "dimensions": 384,
-  "createdAt": "2026-12-16T10:36:57.063Z",
+  "createdAt": "2026-12-17T13:43:20.315Z",
   "passages": [
     {
       "id": "AUTH-01",

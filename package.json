@@ -9,6 +9,10 @@
     "index": "node indexer.mjs",
     "test": "node --test validation.test.mjs retrieval.test.mjs",
     "test:rag": "node essais-rag-jour-3.mjs",
+    "test:jour4": "node essais-prompts-jour-4.mjs",
+    "test:final-jour4": "node essais-verification-finale-jour-4.mjs",
+    "test:documents-jour4": "node essais-documents-pieges-jour-4.mjs",
+    "test:pannes-jour4": "node simuler-pannes-jour-4.mjs",
     "test:validation": "node --test validation.test.mjs"
   },
   "dependencies": {

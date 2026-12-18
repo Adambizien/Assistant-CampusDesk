@@ -1,0 +1,34 @@
+{
+  "testedAt": "2026-12-17T13:45:16.849Z",
+  "apiCallsSentToGroq": false,
+  "note": "Les erreurs ont été simulées avec un serveur local et une clé fictive. Le délai client a été abaissé à 500 ms pour tester rapidement le même chemin que le délai normal de 30 secondes.",
+  "results": [
+    {
+      "scenario": "erreur-api",
+      "mockHttpStatus": 500,
+      "uiMessage": "Impossible d’obtenir une réponse du modèle. Réessayez. Vous pouvez réessayer.",
+      "retryButtonEnabled": true,
+      "elapsedMs": 1237
+    },
+    {
+      "scenario": "réessai-après-erreur",
+      "uiMessage": "Réponse reçue.",
+      "answer": "Réponse simulée après réessai.",
+      "retryButtonEnabled": true
+    },
+    {
+      "scenario": "delai-depasse",
+      "simulatedDelayMs": 2000,
+      "configuredClientTimeoutMs": 500,
+      "uiMessage": "Le délai de réponse est dépassé. Réessayez. Vous pouvez réessayer.",
+      "retryButtonEnabled": true,
+      "elapsedMs": 547
+    },
+    {
+      "scenario": "réessai-après-delai",
+      "uiMessage": "Réponse reçue.",
+      "answer": "Réponse simulée après réessai.",
+      "retryButtonEnabled": true
+    }
+  ]
+}

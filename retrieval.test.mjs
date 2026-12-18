@@ -29,6 +29,19 @@ test("rechercher trie par score décroissant et garde trois passages", async () 
   assert.equal("embedding" in found[0], false);
 });
 
+test("rechercher une question avec deux intentions et garde les passages utiles des deux parties", async () => {
+  const index = {
+    passages: [
+      { id: "SUPPORT-01", titre: "support", version: 1, texte: "support", embedding: [1, 0] },
+      { id: "EXPORT-01", titre: "export", version: 1, texte: "export", embedding: [0, 1] },
+      { id: "TICKETS-01", titre: "tickets", version: 1, texte: "tickets", embedding: [0.7, 0.7] },
+      { id: "ACCES-01", titre: "access", version: 1, texte: "access", embedding: [-1, 0] }
+    ]
+  };
+  const found = await rechercher("aide au support et liste exportée", index, async (text) => text.includes("support") ? [1, 0] : [0, 1]);
+  assert.deepEqual(found.map(({ id }) => id), ["SUPPORT-01", "EXPORT-01", "TICKETS-01"]);
+});
+
 test("rechercher refuse un index dont les vecteurs ont des dimensions incompatibles", async () => {
   const index = { passages: [{ id: "A", embedding: [1] }, { id: "B", embedding: [1, 0] }] };
   await assert.rejects(rechercher("question", index, async () => [1]), /même taille/);

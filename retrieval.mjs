@@ -25,11 +25,13 @@ export async function rechercher(question, index, embedQuery, limit = 3) {
   if (typeof embedQuery !== "function") throw new TypeError("Une fonction d’embedding de question est requise.");
   if (!Number.isInteger(limit) || limit < 1) throw new RangeError("La limite doit être un entier positif.");
 
-  const queryVector = await embedQuery(question.trim());
+  const queryParts = question.trim().split(/\bet\b/i).map((part) => part.trim()).filter((part) => part.split(/\s+/).length >= 2);
+  const searchTexts = queryParts.length > 1 ? queryParts : [question.trim()];
+  const queryVectors = await Promise.all(searchTexts.map((text) => embedQuery(text)));
   const ranked = index.passages.map((passage, originalPosition) => ({
     passage,
     originalPosition,
-    score: cosineSimilarity(queryVector, passage.embedding)
+    score: Math.max(...queryVectors.map((queryVector) => cosineSimilarity(queryVector, passage.embedding)))
   }));
   ranked.sort((a, b) => b.score - a.score || a.originalPosition - b.originalPosition);
   return ranked.slice(0, limit).map(({ passage, score }) => ({

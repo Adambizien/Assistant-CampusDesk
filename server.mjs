@@ -16,9 +16,14 @@ try {
 } catch (error) {
   if (error.code !== "ENOENT") throw error;
 }
-const client = process.env.GROQ_API_KEY && process.env.GROQ_MODEL
-  ? new Groq({ timeout: 30000, maxRetries: 0 })
-  : null;
+const groqOptions = {
+  timeout: Number(process.env.GROQ_TIMEOUT_MS) || 30000,
+  maxRetries: 0
+};
+if (process.env.NODE_ENV === "test" && process.env.CAMPUSDESK_MOCK_GROQ_URL) {
+  groqOptions.baseURL = process.env.CAMPUSDESK_MOCK_GROQ_URL;
+}
+const client = process.env.GROQ_API_KEY && process.env.GROQ_MODEL ? new Groq(groqOptions) : null;
 
 app.use(express.json({ limit: "16kb" }));
 app.use(express.static(fileURLToPath(new URL("./public", import.meta.url))));
@@ -67,7 +72,17 @@ app.post("/api/question", async (req, res) => {
       }
     });
   } catch (error) {
-    const timedOut = error?.name === "TimeoutError" || error?.code === "ETIMEDOUT";
+    const errorText = `${error?.message ?? ""} ${error?.cause?.message ?? ""}`;
+    const timedOut = error?.name === "TimeoutError"
+      || error?.code === "ETIMEDOUT"
+      || error?.cause?.code === "ETIMEDOUT"
+      || /timeout|timed out|request-timeout/i.test(errorText);
+    console.error("Échec appel Groq", {
+      name: error?.name ?? null,
+      status: error?.status ?? null,
+      code: error?.code ?? null,
+      causeCode: error?.cause?.code ?? null
+    });
     return res.status(502).json({ error: timedOut ? "Le délai de réponse est dépassé. Réessayez." : "Impossible d’obtenir une réponse du modèle. Réessayez." });
   }
 });

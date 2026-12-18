@@ -35,13 +35,17 @@ npm run test:rag
 
 `npm test` vérifie les validations et la similarité cosinus. `npm run test:rag` envoie trois questions au serveur local avec le prompt B; démarrez `npm start` dans un autre terminal auparavant. Les résultats complets (réponses, passages, scores, durées et tokens) sont enregistrés dans `docs/resultats-rag-jour-3.json`.
 
+Les comparaisons A/B des huit cas du jour 4 et les quatre cas de vérification finale se lancent avec `npm run test:jour4` et `npm run test:final-jour4`, serveur démarré. Les scénarios de documents modifiés s’exécutent avec `npm run test:documents-jour4`; le script restaure les octets d’origine de `corpus.json` et `index.json` même si un essai échoue. `npm run test:pannes-jour4` vérifie dans Chrome les messages d’erreur et les réessais avec une API locale simulée. Les rapports et résultats sont enregistrés dans `docs/`.
+
 Les essais des prompts A et B du jour 2 sont dans `docs/resultats-prompts-jour-2.json`; leur analyse est dans `docs/tests-jour-2.md`.
 
 Les rapports séparés des jours 2 et 3 sont dans [docs/rapport-jour-2.md](docs/rapport-jour-2.md) et [docs/rapport-jour-3.md](docs/rapport-jour-3.md).
 
+Le rapport du jour 4 est dans [docs/rapport-jour-4.md](docs/rapport-jour-4.md), avec le relevé détaillé des tests dans [docs/tests-jour-4.md](docs/tests-jour-4.md).
+
 ## Parcours d’une question
 
-Le navigateur envoie la question à `POST /api/question`. Le serveur la nettoie et la valide, calcule son embedding local, compare celui-ci aux vecteurs de `index.json` par similarité cosinus et garde les trois meilleurs scores. Il transmet ces passages à Groq avec le prompt choisi. La page affiche la réponse, les passages et les scores. Le serveur signale aussi les identifiants cités qui ne faisaient pas partie des passages transmis. Une citation ou un score élevé ne garantit pas une réponse correcte.
+Le navigateur envoie la question à `POST /api/question`. Le serveur la nettoie et la valide, calcule son embedding local, compare celui-ci aux vecteurs de `index.json` par similarité cosinus et garde les trois meilleurs scores. Pour une question qui contient plusieurs demandes reliées par « et », il cherche chaque partie puis classe les passages avec leur meilleur score sur ces parties. Il transmet les passages à Groq avec le prompt choisi. La page affiche la réponse, les passages et les scores. Le serveur signale aussi les identifiants cités qui ne faisaient pas partie des passages transmis. Une citation ou un score élevé ne garantit pas une réponse correcte.
 
 ## Limites constatées
 

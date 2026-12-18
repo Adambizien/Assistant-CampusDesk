@@ -18,12 +18,13 @@ const cases = [
     expected: "Dire que le corpus ne précise pas la durée; ne pas en inventer."
   }
 ];
+const baseUrl = process.env.CAMPUSDESK_BASE_URL ?? "http://localhost:3000";
 
 const results = [];
 for (const testCase of cases) {
   const startedAt = Date.now();
   try {
-    const response = await fetch("http://localhost:3000/api/question", {
+    const response = await fetch(`${baseUrl}/api/question`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: testCase.question, promptVersion: "B" })

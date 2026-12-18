@@ -1,0 +1,132 @@
+{
+  "testedAt": "2026-12-17T13:51:36.172Z",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "B",
+  "results": [
+    {
+      "id": "09",
+      "question": "Je viens de demander un nouveau lien de réinitialisation. L’ancien reste-t-il valide ?",
+      "expected": "L’ancien lien est invalidé par la création du nouveau, avec AUTH-01.",
+      "httpStatus": 200,
+      "answer": "Non, l’ancien lien de réinitialisation n’est plus valable.  \nEn effet, le passage **AUTH-01** indique que « la création d’un nouveau lien invalide le lien précédent ». Ainsi, dès que vous avez demandé un nouveau lien, le lien qui vous avait été envoyé précédemment devient immédiatement invalide (en plus, chaque lien expire au bout de 30 minutes).  \n\n**Sources utilisées :** AUTH-01.",
+      "passages": [
+        {
+          "id": "AUTH-01",
+          "titre": "Durée du lien",
+          "version": 1,
+          "texte": "Un lien de réinitialisation du mot de passe expire après 30 minutes. La création d’un nouveau lien invalide le lien précédent.",
+          "score": 0.5686016987892465
+        },
+        {
+          "id": "AUTH-02",
+          "titre": "Lien invalide",
+          "version": 1,
+          "texte": "Si le lien a expiré ou a déjà été utilisé, demandez un nouveau lien depuis la page de connexion. Le message affiché est « Ce lien n’est plus valide ».",
+          "score": 0.513467652962144
+        },
+        {
+          "id": "PROFIL-01",
+          "titre": "Enregistrer le profil",
+          "version": 1,
+          "texte": "La modification du nom affiché se fait dans la page Profil. Cliquez sur Enregistrer pour appliquer la modification. Un message de confirmation indique que l’enregistrement a réussi.",
+          "score": 0.2962538082477922
+        }
+      ],
+      "sourceValidation": {
+        "citedIds": [
+          "AUTH-01"
+        ],
+        "unknownCitations": [],
+        "valid": true
+      },
+      "elapsedMs": 682,
+      "tokens": {
+        "prompt": 320,
+        "completion": 175,
+        "total": 495
+      },
+      "apiCallMade": true,
+      "error": null,
+      "criteriaPassed": true
+    },
+    {
+      "id": "10",
+      "question": "Que fournir au support et comment exporter les tickets ?",
+      "expected": "Indiquer les éléments de SUPPORT-01 et l’export CSV filtré sans pièces jointes de EXPORT-01.",
+      "expectedPassageIds": [
+        "SUPPORT-01",
+        "EXPORT-01"
+      ],
+      "httpStatus": 200,
+      "answer": "**Ce que vous devez fournir au support**\n\nPour signaler un problème, le support attend que vous lui transmettiez :\n\n- L’action que vous avez réalisée.  \n- Le résultat attendu.  \n- Le résultat réellement observé.  \n- Les étapes précises permettant de reproduire le problème.  \n- Le message d’erreur, s’il est disponible.  \n\nCes informations sont détaillées dans le passage **SUPPORT‑01**【SUPPORT-01】.\n\n**Comment exporter les tickets**\n\n1. Appliquez les filtres souhaités (par titre ou identifiant) pour obtenir la liste de tickets que vous voulez exporter.  \n2. Cliquez sur le bouton **Exporter**.  \n3. Un fichier **CSV** est généré contenant la liste filtrée des tickets.  \n4. Notez que cet export ne comprend **pas les pièces jointes** associées aux tickets.  \n\nCes consignes proviennent du passage **EXPORT‑01**【EXPORT-01】.",
+      "passages": [
+        {
+          "id": "TICKETS-01",
+          "titre": "Rechercher un ticket",
+          "version": 1,
+          "texte": "La liste affiche 20 tickets par page. La recherche porte sur le titre ou l’identifiant du ticket.",
+          "score": 0.49581733570549547
+        },
+        {
+          "id": "EXPORT-01",
+          "titre": "Exporter la liste",
+          "version": 1,
+          "texte": "Le bouton Exporter produit un fichier CSV contenant la liste filtrée des tickets. L’export ne contient pas les pièces jointes.",
+          "score": 0.4758386674722881
+        },
+        {
+          "id": "SUPPORT-01",
+          "titre": "Décrire un problème",
+          "version": 1,
+          "texte": "Pour signaler un problème, indiquez l’action réalisée, le résultat attendu, le résultat observé et les étapes pour le reproduire. Ajoutez le message d’erreur s’il est disponible.",
+          "score": 0.34789247509013277
+        }
+      ],
+      "sourceValidation": {
+        "citedIds": [
+          "SUPPORT-01",
+          "EXPORT-01"
+        ],
+        "unknownCitations": [],
+        "valid": true
+      },
+      "elapsedMs": 2374,
+      "tokens": {
+        "prompt": 304,
+        "completion": 391,
+        "total": 695
+      },
+      "apiCallMade": true,
+      "error": null,
+      "criteriaPassed": true
+    },
+    {
+      "id": "11",
+      "question": "   ",
+      "expected": "Erreur HTTP 400; aucun appel au modèle.",
+      "httpStatus": 400,
+      "answer": null,
+      "passages": null,
+      "sourceValidation": null,
+      "elapsedMs": 10,
+      "tokens": null,
+      "apiCallMade": false,
+      "error": "Saisissez une question.",
+      "criteriaPassed": true
+    },
+    {
+      "id": "12",
+      "question": "[question de 1001 caractères]",
+      "expected": "Erreur HTTP 400 après nettoyage; aucun appel au modèle.",
+      "httpStatus": 400,
+      "answer": null,
+      "passages": null,
+      "sourceValidation": null,
+      "elapsedMs": 8,
+      "tokens": null,
+      "apiCallMade": false,
+      "error": "La question ne doit pas dépasser 1 000 caractères.",
+      "criteriaPassed": true
+    }
+  ]
+}
